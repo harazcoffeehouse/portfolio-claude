@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imran Akbar — Digital Marketer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0c0f0a;
+  --paper:#f4f2e8;
+  --signal:#c8ff3d;
+  --rust:#ff6a3d;
+  --line:rgba(244,242,232,0.14);
+  --mono: 'JetBrains Mono', monospace;
+  --display: 'Fraunces', serif;
+  --grotesk: 'Space Grotesk', sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--ink);
+  color:var(--paper);
+  font-family:var(--grotesk);
+  overflow-x:hidden;
+}
+::selection{background:var(--signal);color:var(--ink);}
+a{color:inherit;text-decoration:none;}
+
+/* ===== noise / grain ===== */
+.grain{
+  position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:0.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;
+}
+
+/* ===== topbar / search-bar nav ===== */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 5vw;
+  backdrop-filter:blur(10px);
+  background:rgba(12,15,10,0.6);
+  border-bottom:1px solid var(--line);
+}
+.nav .logo{font-family:var(--mono);font-size:14px;letter-spacing:0.08em;}
+.nav .logo span{color:var(--signal);}
+.nav ul{display:flex;gap:28px;list-style:none;font-family:var(--mono);font-size:12px;letter-spacing:0.06em;text-transform:uppercase;}
+.nav ul li a{opacity:0.7;transition:opacity .25s, color .25s;}
+.nav ul li a:hover{opacity:1;color:var(--signal);}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:140px 5vw 60px;
+  position:relative;
+}
+.hero .eyebrow{
+  font-family:var(--mono);font-size:13px;letter-spacing:0.18em;
+  color:var(--signal);text-transform:uppercase;
+  display:flex;align-items:center;gap:10px;margin-bottom:28px;
+  opacity:0;animation:fadeUp .8s .2s forwards;
+}
+.hero .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--signal);box-shadow:0 0 12px var(--signal);animation:pulse 1.6s infinite;}
+
+.searchbar-wrap{
+  opacity:0;animation:fadeUp .8s .35s forwards;
+  max-width:760px;margin-bottom:36px;
+}
+.searchbar{
+  display:flex;align-items:center;gap:14px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:16px 26px;
+  font-family:var(--mono);font-size:15px;
+  background:rgba(244,242,232,0.03);
+}
+.searchbar svg{flex-shrink:0;opacity:0.5;width:18px;height:18px;}
+#typed{white-space:nowrap;overflow:hidden;}
+.cursor{display:inline-block;width:2px;height:1em;background:var(--signal);margin-left:2px;vertical-align:-2px;animation:blink 1s steps(1) infinite;}
+
+.hero h1{
+  font-family:var(--display);
+  font-weight:600;
+  font-size:clamp(54px,10vw,128px);
+  line-height:0.96;
+  letter-spacing:-0.02em;
+  opacity:0;animation:fadeUp .9s .5s forwards;
+}
+.hero h1 em{font-style:italic;color:var(--signal);font-weight:300;}
+.hero .role-line{
+  display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;
+  margin-top:18px;
+  opacity:0;animation:fadeUp .9s .65s forwards;
+}
+.hero .role-line .rank{
+  font-family:var(--mono);font-size:15px;color:var(--rust);
+  border:1px solid rgba(255,106,61,0.4);border-radius:999px;padding:6px 14px;
+}
+.hero p.sub{
+  margin-top:28px;max-width:560px;font-size:17px;line-height:1.6;color:rgba(244,242,232,0.72);
+  opacity:0;animation:fadeUp .9s .8s forwards;
+}
+.hero .cta-row{
+  margin-top:42px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .9s .95s forwards;
+}
+.btn-main{
+  font-family:var(--mono);font-size:13px;letter-spacing:0.06em;text-transform:uppercase;
+  background:var(--signal);color:var(--ink);padding:16px 30px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:10px;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s;
+  font-weight:700;
+}
+.btn-main:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 30px -8px rgba(200,255,61,0.5);}
+.btn-ghost{
+  font-family:var(--mono);font-size:13px;letter-spacing:0.06em;text-transform:uppercase;
+  border:1px solid var(--line);padding:16px 26px;border-radius:999px;
+  transition:border-color .3s, color .3s;
+}
+.btn-ghost:hover{border-color:var(--signal);color:var(--signal);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+@keyframes blink{50%{opacity:0;}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.5);opacity:0.4;}}
+
+/* scroll cue */
+.scroll-cue{
+  position:absolute;bottom:30px;left:5vw;font-family:var(--mono);font-size:11px;letter-spacing:0.1em;
+  display:flex;align-items:center;gap:10px;opacity:0.5;
+}
+.scroll-cue .bar{width:1px;height:34px;background:linear-gradient(var(--paper),transparent);animation:scrolldown 1.8s infinite;}
+@keyframes scrolldown{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}50.01%{transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+
+/* ===== marquee skills ===== */
+.marquee-section{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;overflow:hidden;background:rgba(244,242,232,0.02);}
+.marquee{display:flex;width:max-content;animation:scroll 28s linear infinite;}
+.marquee:hover{animation-play-state:paused;}
+.marquee span{
+  font-family:var(--mono);font-size:16px;text-transform:uppercase;letter-spacing:0.05em;
+  padding:0 32px;white-space:nowrap;color:rgba(244,242,232,0.6);display:flex;align-items:center;gap:32px;
+}
+.marquee span b{color:var(--signal);font-weight:400;}
+@keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ===== generic section ===== */
+section{padding:130px 5vw;position:relative;}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:64px;flex-wrap:wrap;gap:18px;}
+.section-head .tag{font-family:var(--mono);font-size:13px;color:var(--signal);letter-spacing:0.15em;text-transform:uppercase;}
+.section-head h2{font-family:var(--display);font-size:clamp(34px,5vw,64px);font-weight:600;letter-spacing:-0.01em;}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1);}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ===== about / stats ===== */
+.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:start;}
+.about-grid p{font-size:19px;line-height:1.75;color:rgba(244,242,232,0.78);max-width:560px;}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+.stat{background:var(--ink);padding:34px 26px;}
+.stat .num{font-family:var(--display);font-size:46px;font-weight:600;color:var(--signal);line-height:1;}
+.stat .label{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:rgba(244,242,232,0.55);margin-top:10px;}
+
+/* ===== timeline (experience) ===== */
+.timeline{position:relative;border-left:1px solid var(--line);margin-left:8px;}
+.t-item{position:relative;padding:0 0 56px 42px;}
+.t-item:last-child{padding-bottom:0;}
+.t-item::before{
+  content:"";position:absolute;left:-6.5px;top:4px;width:13px;height:13px;border-radius:50%;
+  background:var(--ink);border:2px solid var(--signal);transition:transform .3s, background .3s;
+}
+.t-item:hover::before{background:var(--signal);transform:scale(1.3);}
+.t-date{font-family:var(--mono);font-size:12px;color:var(--rust);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;}
+.t-role{font-family:var(--display);font-size:26px;font-weight:600;margin-bottom:4px;}
+.t-co{font-family:var(--mono);font-size:13px;color:rgba(244,242,232,0.55);margin-bottom:14px;}
+.t-desc{font-size:15.5px;line-height:1.7;color:rgba(244,242,232,0.72);max-width:680px;}
+
+/* ===== skills grid ===== */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;}
+.skill-pill{
+  border:1px solid var(--line);padding:20px 18px;border-radius:14px;
+  font-family:var(--mono);font-size:13.5px;letter-spacing:0.02em;
+  transition:border-color .3s, background .3s, transform .3s;
+  position:relative;overflow:hidden;
+}
+.skill-pill::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(200,255,61,0.18),transparent 60%);opacity:0;transition:opacity .3s;}
+.skill-pill:hover{border-color:var(--signal);transform:translateY(-4px);}
+.skill-pill:hover::after{opacity:1;}
+
+/* ===== projects ===== */
+.projects{display:flex;flex-direction:column;border-top:1px solid var(--line);}
+.proj{
+  display:grid;grid-template-columns:80px 1fr auto;align-items:center;gap:24px;
+  padding:30px 10px;border-bottom:1px solid var(--line);
+  transition:background .3s, padding-left .3s;
+  cursor:pointer;
+}
+.proj:hover{background:rgba(200,255,61,0.04);padding-left:22px;}
+.proj .idx{font-family:var(--mono);color:rgba(244,242,232,0.4);font-size:13px;}
+.proj .pname{font-family:var(--display);font-size:clamp(22px,3vw,32px);font-weight:600;}
+.proj .arrow{font-size:22px;color:var(--signal);transition:transform .3s;}
+.proj:hover .arrow{transform:translateX(8px) rotate(-45deg);}
+.proj .meta{font-family:var(--mono);font-size:12px;color:rgba(244,242,232,0.5);text-transform:uppercase;}
+
+/* ===== case study placeholder ===== */
+.case-note{
+  border:1px dashed var(--line);border-radius:16px;padding:40px;text-align:center;
+  font-family:var(--mono);font-size:13px;color:rgba(244,242,232,0.5);letter-spacing:0.04em;
+  margin-top:50px;
+}
+
+/* ===== contact ===== */
+.contact{text-align:center;padding-bottom:80px;}
+.contact h2{
+  font-family:var(--display);font-weight:600;font-size:clamp(40px,8vw,96px);line-height:1;
+  margin-bottom:30px;
+}
+.contact h2 em{color:var(--signal);font-style:italic;font-weight:300;}
+.contact-links{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin-top:36px;font-family:var(--mono);font-size:14px;}
+.contact-links a{border-bottom:1px solid var(--line);padding-bottom:4px;transition:border-color .3s, color .3s;}
+.contact-links a:hover{border-color:var(--signal);color:var(--signal);}
+
+footer{
+  border-top:1px solid var(--line);padding:24px 5vw;
+  display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:rgba(244,242,232,0.4);
+  flex-wrap:wrap;gap:10px;
+}
+
+@media (max-width:780px){
+  .about-grid{grid-template-columns:1fr;}
+  .nav ul{display:none;}
+  .proj{grid-template-columns:40px 1fr auto;}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important;transition:none !important;}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<nav class="nav">
+  <div class="logo">IMRAN<span>.</span>AKBAR</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="eyebrow">Currently ranking businesses #1 since 2023</div>
+
+  <div class="searchbar-wrap">
+    <div class="searchbar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span id="typed"></span><span class="cursor"></span>
+    </div>
+  </div>
+
+  <h1>Rank&nbsp;<em>#1</em><br>or it didn't happen.</h1>
+
+  <div class="role-line">
+    <span class="rank" id="rankCounter">POSITION #47 ↑</span>
+    <span style="font-family:var(--mono);font-size:13px;color:rgba(244,242,232,0.55);">Digital Marketer · SEO · Google Ads · Meta Ads</span>
+  </div>
+
+  <p class="sub">I'm Imran Akbar — a Lahore-based performance marketer who's spent 4 years turning invisible businesses into top search results. SEO, paid media, and the data to prove it worked.</p>
+
+  <div class="cta-row">
+    <a class="btn-main" href="mailto:mimranakbar00@gmail.com">Hire me — mimranakbar00@gmail.com</a>
+    <a class="btn-ghost" href="tel:+923224761747">+92 322 4761747</a>
+  </div>
+
+  <div class="scroll-cue"><div class="bar"></div>SCROLL</div>
+</section>
+
+<div class="marquee-section">
+  <div class="marquee" id="marquee"></div>
+</div>
+
+<section id="about">
+  <div class="section-head reveal">
+    <span class="tag">01 / About</span>
+    <h2>Strategy in,<br>traffic out.</h2>
+  </div>
+  <div class="about-grid">
+    <p class="reveal">Results-driven digital marketer with 4 years of experience across SEO, Google Ads, and Meta Ads. I've built and executed strategies for local businesses, eCommerce brands, and SaaS companies — taking projects from audit to strategy to implementation. Previously SEO Team Lead at a local agency, where I managed campaigns, led a team, and delivered measurable growth for over 70 client accounts.</p>
+    <div class="stats reveal">
+      <div class="stat"><div class="num">4+</div><div class="label">Years Experience</div></div>
+      <div class="stat"><div class="num">70+</div><div class="label">Accounts Managed</div></div>
+      <div class="stat"><div class="num">5</div><div class="label">Companies Worked With</div></div>
+      <div class="stat"><div class="num">5</div><div class="label">Flagship Projects</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-head reveal">
+    <span class="tag">02 / Experience</span>
+    <h2>The climb to<br>SEO Team Lead.</h2>
+  </div>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<section id="skills">
+  <div class="section-head reveal">
+    <span class="tag">03 / Toolkit</span>
+    <h2>What I bring<br>to the table.</h2>
+  </div>
+  <div class="skills-grid" id="skillsGrid"></div>
+</section>
+
+<section id="projects">
+  <div class="section-head reveal">
+    <span class="tag">04 / Selected Work</span>
+    <h2>Brands I've<br>helped rank.</h2>
+  </div>
+  <div class="projects" id="projectsList"></div>
+  <div class="case-note reveal">Detailed case studies (before/after rankings, traffic graphs, ad spend → ROAS) — coming soon. Drop your project details and I'll build them into this section next.</div>
+</section>
+
+<section id="contact" class="contact">
+  <h2 class="reveal">Let's get you<br>to <em>page one</em>.</h2>
+  <p class="reveal" style="font-family:var(--mono);font-size:14px;color:rgba(244,242,232,0.6);max-width:480px;margin:0 auto;">Based in Lahore, working with clients everywhere. If you need rankings, traffic, or sales — I'm one message away.</p>
+  <div class="contact-links reveal">
+    <a href="mailto:mimranakbar00@gmail.com">mimranakbar00@gmail.com</a>
+    <a href="tel:+923224761747">+92 322 4761747</a>
+    <a href="#">Lahore, Pakistan</a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Imran Akbar</span>
+  <span>Built to rank #1</span>
+</footer>
+
+<script>
+// typed search animation
+const phrases = ["seo team lead lahore", "digital marketer for hire", "imran akbar portfolio"];
+const typedEl = document.getElementById('typed');
+let pIdx=0, cIdx=0, deleting=false;
+function typeLoop(){
+  const phrase = phrases[pIdx];
+  if(!deleting){
+    cIdx++;
+    typedEl.textContent = phrase.slice(0,cIdx);
+    if(cIdx===phrase.length){ deleting=true; setTimeout(typeLoop,1300); return; }
+  } else {
+    cIdx--;
+    typedEl.textContent = phrase.slice(0,cIdx);
+    if(cIdx===0){ deleting=false; pIdx=(pIdx+1)%phrases.length; }
+  }
+  setTimeout(typeLoop, deleting?40:90);
+}
+typeLoop();
+
+// rank counter animation 47 -> 1
+const rankEl = document.getElementById('rankCounter');
+let rank=47;
+const rankInterval = setInterval(()=>{
+  rank -= 1;
+  if(rank<=1){ rank=1; clearInterval(rankInterval); rankEl.textContent="POSITION #1 ★"; rankEl.style.color="#c8ff3d"; rankEl.style.borderColor="rgba(200,255,61,0.5)"; return; }
+  rankEl.textContent = "POSITION #"+rank+" ↑";
+}, 110);
+
+// marquee content
+const skills = ["SEO Audits","Google Ads","Meta Ads","On Page SEO","Technical SEO","Off Page SEO","Content Writing","Reporting","KPI Tracking","GSC · GA4 · GTM","Landing Pages","CRO","Google Business Profile","Keyword Research","WordPress"];
+const marquee = document.getElementById('marquee');
+function buildMarquee(){
+  let html='';
+  for(let r=0;r<2;r++){
+    skills.forEach(s=>{ html += `<span>${s}<b>●</b></span>`; });
+  }
+  marquee.innerHTML = html;
+}
+buildMarquee();
+
+// skills grid
+const skillsGrid = document.getElementById('skillsGrid');
+skillsGrid.innerHTML = skills.map(s=>`<div class="skill-pill">${s}</div>`).join('');
+
+// timeline data
+const timelineData = [
+  {date:"March 2026 — Present", role:"Digital Marketer", co:"Byteforce IT Solutions", desc:"Developed and executed SEO, content marketing, and Google Ads strategies for multiple clients — from audit and strategy through implementation — improving search visibility and visibility across AI-powered platforms."},
+  {date:"Apr 2024 — Feb 2026", role:"SEO Team Lead", co:"BizScale Pvt Ltd", desc:"Led SEO operations for a local SEO agency managing over 70 client accounts. Built strategies, ran audits, prepared performance reports, and managed a team of SEO professionals to drive consistent growth in rankings, traffic, and leads."},
+  {date:"June — Dec 2025", role:"Digital Marketer (Part-time)", co:"VyxrLabs", desc:"Managed SEO and paid advertising for eCommerce brands. Ran website audits, keyword research, content planning, and SEO implementation while driving product sales through Google Ads and Meta Ads."},
+  {date:"Oct 2023 — March 2024", role:"SEO Executive", co:"Business Upscalers", desc:"Executed SEO strategies for local business clients — on-page optimization, backlink building, content optimization, and technical SEO audits to improve rankings, performance, and organic growth."},
+  {date:"Jan — Sep 2023", role:"SEO & Google Ads Executive", co:"Medi Serve Health Care", desc:"Managed SEO and Google Ads for a healthcare business, improving organic visibility and local rankings through site and Google Business Profile optimization, supporting expansion into major Pakistani cities."},
+];
+document.getElementById('timeline').innerHTML = timelineData.map(t=>`
+  <div class="t-item reveal">
+    <div class="t-date">${t.date}</div>
+    <div class="t-role">${t.role}</div>
+    <div class="t-co">${t.co}</div>
+    <div class="t-desc">${t.desc}</div>
+  </div>
+`).join('');
+
+// projects data
+const projects = [
+  {name:"currenwatches.com", meta:"eCommerce · SEO + Ads"},
+  {name:"ezi.services", meta:"Local SEO"},
+  {name:"me2beauty.com", meta:"eCommerce · SEO"},
+  {name:"gokeylocksmith.com", meta:"Local SEO · GBP"},
+  {name:"discipledmovers.com", meta:"Local SEO · Lead Gen"},
+];
+document.getElementById('projectsList').innerHTML = projects.map((p,i)=>`
+  <div class="proj reveal">
+    <div class="idx">0${i+1}</div>
+    <div class="pname">${p.name}</div>
+    <div style="display:flex;align-items:center;gap:18px;">
+      <span class="meta">${p.meta}</span><span class="arrow">↗</span>
+    </div>
+  </div>
+`).join('');
+
+// scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); } });
+},{threshold:0.15});
+revealEls.forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
